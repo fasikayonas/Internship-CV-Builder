@@ -1,0 +1,331 @@
+
+/* Main website */
+
+.app {
+  min-height: 100vh;
+  background: #f3f7fc;
+  color: #111;
+}
+
+/* Header */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px;
+  background: white;
+  border-bottom: 2px solid #d7e5f5;
+}
+
+.app-header h2 {
+  color: #174a82;
+  font-size: 22px;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.header-buttons button {
+  padding: 8px 13px;
+  background: white;
+  color: #174a82;
+  border: 1px solid #174a82;
+  border-radius: 3px;
+}
+
+.header-buttons button:last-child {
+  background: #174a82;
+  color: white;
+}
+
+.header-buttons button:hover {
+  background: #e6f0fc;
+}
+
+.header-buttons button:last-child:hover {
+  background: #123c68;
+  color: white;
+}
+
+/* Main layout */
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(400px, 1.2fr);
+  gap: 20px;
+  padding: 20px;
+  align-items: start;
+}
+
+/* Form */
+
+.editor {
+  width: 100%;
+  min-width: 0;
+}
+
+.form-section {
+  background: white;
+  border: 1px solid #cbdced;
+  border-radius: 4px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.section-toggle {
+  width: 100%;
+  padding: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #eaf2fb;
+  border: none;
+  color: #174a82;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+}
+
+.section-toggle:hover {
+  background: #dceafa;
+}
+
+.section-content {
+  padding: 14px;
+}
+
+/* Form labels */
+
+.editor label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #111;
+}
+
+/* Form fields */
+
+.editor input,
+.editor textarea,
+.editor select {
+  width: 100%;
+  padding: 9px;
+  margin-bottom: 8px;
+  border: 1px solid #aabbd0;
+  border-radius: 3px;
+  background: white;
+  color: #111;
+  outline: none;
+}
+
+.editor input:focus,
+.editor textarea:focus,
+.editor select:focus {
+  border-color: #2878c7;
+}
+
+.editor textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+/* Form buttons */
+
+.editor button:not(.section-toggle) {
+  padding: 8px 13px;
+  margin: 5px 4px 5px 0;
+  background: #174a82;
+  color: white;
+  border: 1px solid #174a82;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.editor button:not(.section-toggle):hover {
+  background: #123c68;
+}
+
+/* Project cards */
+
+.project-card {
+  border: 1px solid #d4dfec;
+  background: #f8fbff;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 3px;
+}
+
+.project-card h3 {
+  color: #174a82;
+  margin-bottom: 8px;
+}
+
+/* CV preview */
+
+.cv-preview {
+  width: 100%;
+  min-width: 0;
+  min-height: 800px;
+  padding: 35px;
+  background: white;
+  border: 1px solid #d5dfeb;
+  border-top: 4px solid #174a82;
+  color: #111;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* CV heading */
+
+.cv-heading {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.cv-heading h1 {
+  font-size: 26px;
+  color: #174a82;
+  margin-bottom: 4px;
+}
+
+.cv-heading h3 {
+  font-size: 17px;
+  font-weight: normal;
+}
+
+/* Contact details */
+
+.contact-details {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.contact-details p {
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+/* CV sections */
+
+.cv-section {
+  margin-top: 18px;
+}
+
+.cv-section h2 {
+  font-size: 18px;
+  color: #174a82;
+  font-weight: bold;
+  border: none;
+  padding: 0;
+  margin-bottom: 9px;
+}
+
+.cv-section p {
+  margin-bottom: 5px;
+}
+
+.cv-entry {
+  margin-bottom: 13px;
+}
+
+.cv-entry h3 {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+
+.cv-section ul {
+  padding-left: 22px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-preview {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 500px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .header-buttons {
+    flex-wrap: wrap;
+  }
+
+  .workspace {
+    padding: 10px;
+  }
+
+  .cv-preview {
+    padding: 18px;
+  }
+}
+
+/* PDF printing */
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  body {
+    background: white;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12px;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .workspace {
+    display: block;
+    padding: 0;
+  }
+
+  .cv-preview {
+    width: 100%;
+    min-height: auto;
+    padding: 0;
+    border: none;
+    font-size: 12px;
+    box-shadow: none;
+  }
+
+  .cv-heading h1 {
+    font-size: 20px;
+  }
+
+  .cv-heading h3 {
+    font-size: 14px;
+  }
+
+  .cv-section h2 {
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+  }
+
+  .cv-section {
+    margin-top: 12px;
+  }
+
+  .contact-details p {
+    font-size: 12px;
+  }
+}
