@@ -8,6 +8,7 @@ import Experience from "./components/Experience";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 
+// Empty CV data
 const emptyCV = {
   fullName: "",
   headline: "",
@@ -26,6 +27,7 @@ const emptyCV = {
   strengths: [],
 };
 
+// Sample CV data
 const sampleCV = {
   fullName: "FASIKA YONAS",
   headline: "Frontend Developer Intern Applicant",
@@ -42,14 +44,15 @@ const sampleCV = {
   objective:
     "To gain practical industry experience through an internship, contribute to meaningful software projects, and develop technical and teamwork skills.",
 
-  education: [
-    {
-      degree: "Bachelor of Science in Software Engineering",
-      school: "Debre Berhan University",
-      startDate: "",
-      endDate: "",
-    },
-  ],
+ education: [
+  {
+    degree: "Bachelor of Science",
+    school: "Debre Berhan University",
+    field: "Software Engineering",
+    startDate: "",
+    endDate: "",
+  },
+],
 
   experience: [],
 
@@ -100,13 +103,20 @@ function CollapsibleSection({ title, children }) {
         <span>{isOpen ? "−" : "+"}</span>
       </button>
 
-      {isOpen && <div className="section-content">{children}</div>}
+      {isOpen && (
+        <div className="section-content">
+          {children}
+        </div>
+      )}
     </section>
   );
 }
 
 function App() {
   const [cv, setCV] = useState(emptyCV);
+
+  // Controls Edit and Preview mode
+  const [isPreviewMode, setIsPreviewMode] = useState(false);
 
   // Personal information
   function updatePersonalInfo(event) {
@@ -139,11 +149,12 @@ function App() {
       education: [
         ...prev.education,
         {
-          degree: "",
-          school: "",
-          startDate: "",
-          endDate: "",
-        },
+  degree: "",
+  school: "",
+  field: "",
+  startDate: "",
+  endDate: "",
+},
       ],
     }));
   }
@@ -262,13 +273,13 @@ function App() {
   }
 
   function removeStrength(index) {
-    setCV((prev) => ({
-      ...prev,
-      strengths: prev.strengths.filter((_, i) => i !== index),
-    }));
-  }
+  setCV((prev) => ({
+    ...prev,
+    strengths: prev.strengths.filter((_, i) => i !== index),
+  }));
+}
 
-  // Sample CV
+  // Load sample CV
   function loadSample() {
     setCV({
       ...sampleCV,
@@ -278,9 +289,11 @@ function App() {
       skills: [...sampleCV.skills],
       strengths: [...sampleCV.strengths],
     });
+
+    setIsPreviewMode(false);
   }
 
-  // Clear form
+  // Clear CV form
   function clearCV() {
     setCV({
       ...emptyCV,
@@ -290,6 +303,8 @@ function App() {
       skills: [],
       strengths: [],
     });
+
+    setIsPreviewMode(false);
   }
 
   // Print CV or save as PDF
@@ -300,78 +315,115 @@ function App() {
   return (
     <div className="app">
 
+      {/* HEADER */}
+
       <header className="app-header no-print">
         <h2>Internship CV Builder</h2>
 
         <div className="header-buttons">
-          <button onClick={loadSample}>Sample Data</button>
-          <button onClick={clearCV}>Clear</button>
-          <button onClick={downloadCV}>Download CV</button>
+
+          {/* Edit / Preview toggle */}
+          <button
+            onClick={() =>
+              setIsPreviewMode((prev) => !prev)
+            }
+          >
+            {isPreviewMode ? "Edit CV" : "Preview CV"}
+          </button>
+
+          <button onClick={loadSample}>
+            Sample Data
+          </button>
+
+          <button onClick={clearCV}>
+            Clear
+          </button>
+
+          <button onClick={downloadCV}>
+            Download CV
+          </button>
+
         </div>
       </header>
 
-      <main className="workspace">
+      {/* MAIN WORKSPACE */}
+
+      <main
+        className={
+          isPreviewMode
+            ? "workspace preview-only"
+            : "workspace"
+        }
+      >
 
         {/* LEFT: FORM */}
 
-        <section className="editor no-print">
+        {!isPreviewMode && (
+          <section className="editor no-print">
 
-          <CollapsibleSection title="Personal Information">
-            <PersonalInfo
-              data={cv}
-              onChange={updatePersonalInfo}
-            />
-          </CollapsibleSection>
+            <CollapsibleSection title="Personal Information">
+              <PersonalInfo
+                data={cv}
+                onChange={updatePersonalInfo}
+              />
+            </CollapsibleSection>
 
-          <CollapsibleSection title="Education">
-            <Education
-              items={cv.education}
-              onChange={updateEducation}
-              onAdd={addEducation}
-              onRemove={removeEducation}
-            />
-          </CollapsibleSection>
+            <CollapsibleSection title="Education">
+              <Education
+                items={cv.education}
+                onChange={updateEducation}
+                onAdd={addEducation}
+                onRemove={removeEducation}
+              />
+            </CollapsibleSection>
 
-          <CollapsibleSection title="Academic Projects">
-            <Projects
-              items={cv.projects}
-              onChange={updateProject}
-              onAdd={addProject}
-              onRemove={removeProject}
-            />
-          </CollapsibleSection>
+            <CollapsibleSection title="Academic Projects">
+              <Projects
+                items={cv.projects}
+                onChange={updateProject}
+                onAdd={addProject}
+                onRemove={removeProject}
+              />
+            </CollapsibleSection>
 
-          <CollapsibleSection title="Work Experience (Optional)">
-            <Experience
-              items={cv.experience}
-              onChange={updateExperience}
-              onAdd={addExperience}
-              onRemove={removeExperience}
-            />
-          </CollapsibleSection>
+            <CollapsibleSection title="Work Experience (Optional)">
+              <Experience
+                items={cv.experience}
+                onChange={updateExperience}
+                onAdd={addExperience}
+                onRemove={removeExperience}
+              />
+            </CollapsibleSection>
 
-          <CollapsibleSection title="Skills and Strengths">
-            <Skills
-              skills={cv.skills}
-              strengths={cv.strengths}
-              onAddSkill={addSkill}
-              onRemoveSkill={removeSkill}
-              onAddStrength={addStrength}
-              onRemoveStrength={removeStrength}
-            />
-          </CollapsibleSection>
+            <CollapsibleSection title="Skills and Strengths">
+              <Skills
+  skills={cv.skills}
+  strengths={cv.strengths}
+  onAddSkill={addSkill}
+  onRemoveSkill={removeSkill}
+  onAddStrength={addStrength}
+  onRemoveStrength={removeStrength}
+/>
+            </CollapsibleSection>
 
-        </section>
+          </section>
+        )}
 
         {/* RIGHT: LIVE CV PREVIEW */}
 
         <section className="cv-preview">
 
+          {/* CV heading */}
+
           <div className="cv-heading">
             <h1>{cv.fullName || "Your Name"}</h1>
 
-            {cv.headline && <h3>{cv.headline}</h3>}
+            {cv.headline && (
+              <h3>{cv.headline}</h3>
+            )}
           </div>
+
+          {/* Contact details */}
 
           <div className="contact-details">
             {cv.location && <p>📍 {cv.location}</p>}
@@ -382,12 +434,16 @@ function App() {
             {cv.portfolio && <p>🌐 {cv.portfolio}</p>}
           </div>
 
+          {/* Professional summary */}
+
           {cv.summary && (
             <section className="cv-section">
               <h2>Professional Summary</h2>
               <p>{cv.summary}</p>
             </section>
           )}
+
+          {/* Career objective */}
 
           {cv.objective && (
             <section className="cv-section">
@@ -396,78 +452,114 @@ function App() {
             </section>
           )}
 
-          {cv.education.length > 0 && (
-            <section className="cv-section">
-              <h2>Education</h2>
+          {/* Education */}
+{cv.education.some(
+  (item) => item.degree || item.school || item.field
+) && (
+  <section className="cv-section">
+    <h2>Education</h2>
 
-              {cv.education.map((item, index) => (
-                <div className="cv-entry" key={index}>
-                  {item.degree && <h3>{item.degree}</h3>}
-                  {item.school && <p>{item.school}</p>}
+    {cv.education.map((item, index) => (
+      (item.degree || item.school || item.field) && (
+        <div className="cv-entry" key={index}>
+          <div className="cv-entry-heading">
+            <h3>{item.degree}</h3>
 
-                  {(item.startDate || item.endDate) && (
-                    <p>
-                      {item.startDate}
-                      {item.endDate && ` - ${item.endDate}`}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </section>
-          )}
+            {(item.startDate || item.endDate) && (
+              <span className="cv-date">
+                {item.startDate}
+                {item.endDate && ` - ${item.endDate}`}
+              </span>
+            )}
+          </div>
 
-          {cv.projects.length > 0 && (
+          {item.field && <p>{item.field}</p>}
+          {item.school && <p>{item.school}</p>}
+        </div>
+      )
+    ))}
+  </section>
+)}
+
+          {/* Academic projects */}
+
+          {cv.projects.some(
+            (item) => item.name || item.technologies || item.description
+          ) && (
             <section className="cv-section">
               <h2>Academic Projects</h2>
 
               {cv.projects.map((item, index) => (
-                <div className="cv-entry" key={index}>
-                  {item.name && <h3>{item.name}</h3>}
+                (item.name || item.technologies || item.description) && (
+                  <div className="cv-entry" key={index}>
+                    {item.name && (
+                      <h3>{item.name}</h3>
+                    )}
 
-                  {item.technologies && (
-                    <p>
-                      <strong>Technologies:</strong> {item.technologies}
-                    </p>
-                  )}
+                    {item.technologies && (
+                      <p>
+                        <strong>Technologies:</strong>{" "}
+                        {item.technologies}
+                      </p>
+                    )}
 
-                  {item.description && <p>{item.description}</p>}
-                </div>
+                    {item.description && (
+                      <p>{item.description}</p>
+                    )}
+                  </div>
+                )
               ))}
             </section>
           )}
 
-          {cv.experience.length > 0 && (
-            <section className="cv-section">
-              <h2>Work Experience</h2>
+          {/* Work experience */}
+{cv.experience.some(
+  (item) => item.jobTitle || item.company || item.description
+) && (
+  <section className="cv-section">
+    <h2>Work Experience</h2>
 
-              {cv.experience.map((item, index) => (
-                <div className="cv-entry" key={index}>
-                  {item.jobTitle && <h3>{item.jobTitle}</h3>}
+    {cv.experience.map((item, index) => (
+      (item.jobTitle || item.company || item.description) && (
+        <div className="cv-entry" key={index}>
+          <div className="cv-entry-heading">
+            <h3>{item.jobTitle}</h3>
 
-                  <p>
-                    {item.company}
-                    {item.city && `, ${item.city}`}
-                  </p>
+            {(item.startDate || item.endDate) && (
+              <span className="cv-date">
+                {item.startDate}
+                {item.endDate && ` - ${item.endDate}`}
+              </span>
+            )}
+          </div>
 
-                  {(item.startDate || item.endDate) && (
-                    <p>
-                      {item.startDate}
-                      {item.endDate && ` - ${item.endDate}`}
-                    </p>
-                  )}
-
-                  {item.description && <p>{item.description}</p>}
-                </div>
-              ))}
-            </section>
+          {(item.company || item.city) && (
+            <p>
+              {item.company}
+              {item.city && `, ${item.city}`}
+            </p>
           )}
 
-          {cv.skills.length > 0 && (
-            <section className="cv-section">
-              <h2>Technical Skills</h2>
-              <p>{cv.skills.join(", ")}</p>
-            </section>
-          )}
+          {item.description && <p>{item.description}</p>}
+        </div>
+      )
+    ))}
+  </section>
+)}
+          {/* Technical skills */}
+{cv.skills.length > 0 && (
+  <section className="cv-section">
+    <h2>Technical Skills</h2>
+
+    <div className="cv-skill-tags">
+      {cv.skills.map((skill) => (
+        <span key={skill}>{skill}</span>
+      ))}
+    </div>
+  </section>
+)}
+
+          {/* Professional strengths */}
 
           {cv.strengths.length > 0 && (
             <section className="cv-section">
@@ -482,6 +574,7 @@ function App() {
           )}
 
         </section>
+
       </main>
     </div>
   );

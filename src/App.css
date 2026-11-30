@@ -19,7 +19,7 @@
 }
 
 .app-header h2 {
-  color: #174a82;
+  color: #000000;
   font-size: 22px;
 }
 
@@ -31,13 +31,22 @@
 .header-buttons button {
   padding: 8px 13px;
   background: white;
-  color: #174a82;
-  border: 1px solid #174a82;
+  color: black;
+  border: 1px solid black;
   border-radius: 3px;
 }
 
 .header-buttons button:last-child {
-  background: #174a82;
+  background: black;
+  color: white;
+}
+
+.header-buttons button:hover {
+  background: #eeeeee;
+}
+
+.header-buttons button:last-child:hover {
+  background: #333333;
   color: white;
 }
 
@@ -327,5 +336,81 @@
 
   .contact-details p {
     font-size: 12px;
+  }
+}
+/* Preview-only mode */
+
+.workspace.preview-only {
+  grid-template-columns: 1fr;
+}
+
+.workspace.preview-only .cv-preview {
+  max-width: 850px;
+  margin: 0 auto;
+}
+.cv-skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cv-skill-tags span {
+  background: #eaf2fb;
+  color: #174a82;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+/* CV entry heading and date alignment */
+
+.cv-entry-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cv-entry-heading h3 {
+  margin: 0;
+}
+
+.cv-date {
+  font-size: 13px;
+  white-space: nowrap;
+  color: #333;
+}
+
+
+
+/* CV sections */
+
+.cv-section {
+  margin-top: 18px;
+  padding-top: 0;
+  border-top: none;
+}
+/* Print improvements */
+
+@media print {
+  .cv-entry-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .cv-date {
+    font-size: 11px;
+  }
+
+ .cv-section {
+  margin-top: 12px;
+  padding-top: 0;
+  border-top: none;
+}
+
+  .cv-skill-tags span {
+    background: none;
+    border: 1px solid #aaa;
+    color: #111;
   }
 }
